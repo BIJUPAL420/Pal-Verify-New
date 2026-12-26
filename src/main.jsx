@@ -3,6 +3,9 @@ import{createRoot}from'react-dom/client';
 import{createClient}from'@supabase/supabase-js';
 import{ShieldCheck,LayoutDashboard,ClipboardList,Users,MapPin,LogOut,Plus,Search,FileDown,CheckCircle,Clock,Menu,X,Building2,UserRound,KeyRound,Camera,RefreshCw,Wallet}from'lucide-react';
 import{jsPDF}from'jspdf';
+import{Capacitor}from'@capacitor/core';
+import{Directory,Filesystem}from'@capacitor/filesystem';
+import{Share}from'@capacitor/share';
 import './style.css';
 import Billing from './Billing.jsx';
 import Salary from './Salary.jsx';
@@ -22,6 +25,17 @@ function getVerificationFields(type){
   'Address Verification':[['visited_address','Address visited'],['address_match','Does address match?'],['person_met','Person met at address'],['local_confirmation','Local confirmation']]
  };
  return fields[type]||[['observations','Field observations'],['verification_result','Verification result']];
+}
+async function saveGeneratedPdf(pdf,fileName){
+ if(Capacitor.isNativePlatform()){
+  const dataUri=pdf.output('datauristring');
+  const base64=dataUri.split(',')[1];
+  if(!base64)throw new Error('Could not prepare the PDF file.');
+  const saved=await Filesystem.writeFile({path:fileName,data:base64,directory:Directory.Cache,recursive:true});
+  await Share.share({title:fileName,text:'PAL VERIFY PDF document',url:saved.uri,dialogTitle:'Save or share PDF'});
+  return;
+ }
+ pdf.save(fileName);
 }
 function getFindingEntries(value){
  if(typeof value==='string'){try{value=JSON.parse(value)}catch{return [['Details',value]]}}
@@ -389,9 +403,9 @@ function App(){
   pdf.setFillColor(...silver);pdf.roundedRect(7,96,72,8,2,2,'F');
   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(4.8);
   pdf.text('If found, please return this card to PAL VERIFY.',43,101,{align:'center'});
-  pdf.save('PAL-VERIFY-ID-CARD.pdf');
+  await saveGeneratedPdf(pdf,'PAL-VERIFY-ID-CARD.pdf');
  }
- function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});pdf.save('pal-verify-report.pdf')}
+ async function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});await saveGeneratedPdf(pdf,'pal-verify-report.pdf')}
  async function downloadCustomerReportsPDF(customerName,onlyReportId=null){
   const reports=visibleFieldReports.filter(r=>(!onlyReportId||r.id===onlyReportId)&&(cases.find(c=>c.id===r.case_id)?.customer_name||'Unknown Customer')===customerName);
   if(!reports.length){setError('No field reports found for this customer.');return}
@@ -527,8 +541,8 @@ function App(){
    }
    const safeName=customerName.replace(/[^a-z0-9-_]/gi,'_').replace(/_+/g,'_');
    const fileName='PAL-VERIFY-'+(safeName||'Customer')+(onlyReportId?'-Field-Report.pdf':'-Field-Reports.pdf');
-   // Use jsPDF's native save/download flow instead of navigating the browser to a blob URL.
-   pdf.save(fileName);
+   // Use the native Android share/save sheet in the installed APK; keep browser download on web.
+   await saveGeneratedPdf(pdf,fileName);
   }catch(err){setError('Could not generate PDF: '+(err?.message||String(err)))}
   finally{setLoading(false)}
  }
