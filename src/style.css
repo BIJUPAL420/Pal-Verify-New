@@ -169,3 +169,7 @@ header .mobile-menu{color:#176f70;border-radius:8px;padding:7px}
 .sidebar>.brand svg{width:31px;height:31px;flex:0 0 31px;color:#72e0c8;filter:drop-shadow(0 2px 5px #06182755)}
 .sidebar .role-chip{margin-top:22px}
 @media(max-width:560px){.sidebar{padding:19px 15px}.sidebar>.brand{min-height:61px;font-size:18px}}
+
+/* PAL VERIFY logo on every dashboard page */
+.page-title{display:flex;align-items:center;gap:12px;min-width:0}.page-title-logo{width:42px;height:42px;object-fit:contain;border-radius:10px;flex:0 0 auto;filter:drop-shadow(0 2px 4px #102a4318)}
+@media(max-width:560px){.page-title{gap:9px}.page-title-logo{width:34px;height:34px}}
