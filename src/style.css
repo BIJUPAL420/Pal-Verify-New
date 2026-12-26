@@ -1129,3 +1129,71 @@ input[type=file]{padding:8px!important;background:#f8fafc!important}
   .stat{padding:9px!important}
   .stat strong{font-size:20px!important}
 }
+
+
+/* PAL VERIFY — page-tab typography, colour and active-state finish */
+.sidebar nav button{
+  min-height:43px!important;
+  padding:10px 12px!important;
+  gap:11px!important;
+  color:#d5e3ef!important;
+  font-size:12.5px!important;
+  font-weight:700!important;
+  letter-spacing:.18px!important;
+  line-height:1.25!important;
+  border:1px solid transparent!important;
+  border-radius:11px!important;
+  text-shadow:none!important;
+}
+.sidebar nav button svg{
+  width:18px!important;height:18px!important;
+  color:#8fb5c8!important;
+  flex:0 0 18px!important;
+  stroke-width:2.1!important;
+}
+.sidebar nav button:hover{
+  color:#fff!important;
+  background:#1a435d!important;
+  border-color:#315d76!important;
+}
+.sidebar nav button:hover svg{color:#9ce5d8!important}
+.sidebar nav button.active{
+  color:#fff!important;
+  background:linear-gradient(105deg,#176d70 0%,#205777 100%)!important;
+  border:1px solid #438d91!important;
+  box-shadow:0 5px 13px #071e3038,inset 3px 0 #8ce1d1!important;
+  font-weight:800!important;
+  letter-spacing:.25px!important;
+}
+.sidebar nav button.active svg{color:#a9f0df!important}
+@media(max-width:900px){
+  .sidebar nav button{
+    min-height:56px!important;
+    padding:6px 2px!important;
+    gap:4px!important;
+    color:#d7e6f2!important;
+    font-size:9.5px!important;
+    font-weight:700!important;
+    letter-spacing:.05px!important;
+    line-height:1.15!important;
+    text-shadow:none!important;
+  }
+  .sidebar nav button svg{
+    width:19px!important;height:19px!important;
+    flex:0 0 19px!important;
+    color:#a9c7d8!important;
+  }
+  .sidebar nav button.active{
+    color:#fff!important;
+    background:linear-gradient(180deg,#245b77 0%,#176c70 100%)!important;
+    border:1px solid #559da1!important;
+    box-shadow:inset 0 2px 0 #a5eddb,0 3px 10px #061b2c50!important;
+    font-size:9.5px!important;
+    font-weight:850!important;
+  }
+  .sidebar nav button.active svg{color:#b6f3e3!important}
+}
+@media(max-width:380px){
+  .sidebar nav button{font-size:8.5px!important;letter-spacing:0!important}
+  .sidebar nav button.active{font-size:8.5px!important}
+}
