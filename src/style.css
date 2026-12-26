@@ -184,3 +184,12 @@ header .mobile-menu{color:#176f70;border-radius:8px;padding:7px}
 
 /* Mobile sidebar: closed on load; opens only from the menu button and closes on outside tap. */
 @media(max-width:900px){.mobile-sidebar-backdrop{position:fixed;inset:0;background:rgba(7,20,38,.48);z-index:4;border:0;padding:0;margin:0}.sidebar{z-index:5}.sidebar:not(.open){pointer-events:none}.sidebar.open{pointer-events:auto}}
+
+/* Android/WebView mobile navigation: never show the drawer until explicitly opened. */
+@media(max-width:1024px){
+  .sidebar{transform:translate3d(-105%,0,0)!important;visibility:hidden;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important}
+  .sidebar.open{transform:translate3d(0,0,0)!important;visibility:visible;pointer-events:auto!important}
+  .mobile-sidebar-backdrop{display:block;position:fixed;inset:0;z-index:4;background:rgba(7,20,38,.48);border:0;padding:0;margin:0}
+  .sidebar{z-index:5}
+}
+@media(min-width:1025px){.mobile-sidebar-backdrop{display:none!important}}
