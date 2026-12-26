@@ -150,3 +150,14 @@ td{color:#344d60}
 .status.in-progress{border-color:#d4e3f4}
 .status.rejected{border-color:#f2d5d3}
 @media(max-width:560px){.stat:nth-child(n){border-radius:10px}.stat svg{box-shadow:0 2px 7px #17324d18}}
+
+
+/* PAL VERIFY — refined professional page header */
+header{position:relative;min-height:68px;padding:15px 19px;margin:0 0 24px;border:1px solid #e2eaf0;border-radius:13px;background:linear-gradient(110deg,#ffffff 0%,#f7fbfc 72%,#eef7f5 100%);box-shadow:0 4px 14px #17324d0a}
+header h1{font-size:24px;font-weight:780;letter-spacing:-.55px;color:#16364b;line-height:1.2;margin:0 0 5px}
+header .muted{font-size:12px;color:#718697;letter-spacing:.1px}
+header>div{min-width:0}
+header .primary,header .secondary{min-height:36px}
+header .mobile-menu{color:#176f70;border-radius:8px;padding:7px}
+@media(max-width:900px){header{padding:13px 15px;margin-bottom:19px;border-radius:11px;min-height:62px}}
+@media(max-width:560px){header{padding:12px;margin-bottom:16px;gap:8px}header h1{font-size:20px}header .muted{font-size:11px}}
