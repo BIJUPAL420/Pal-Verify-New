@@ -178,3 +178,6 @@ header .mobile-menu{color:#176f70;border-radius:8px;padding:7px}
 .brand .logo-img{display:block!important;width:46px;height:46px;min-width:46px;object-fit:cover;object-position:center;border:1px solid #d8e7f3;border-radius:10px;background:#08265e;box-shadow:0 2px 8px #06182735}
 .auth-card .brand .logo-img{width:64px;height:64px;min-width:64px}
 .sidebar>.brand .logo-img{width:46px;height:46px;min-width:46px;border-color:#8ebee8}
+
+/* Mobile navigation stays closed until the menu button is tapped. */
+@media(max-width:900px){.sidebar{transform:translateX(-100%)!important}.sidebar.open{transform:translateX(0)!important}}
