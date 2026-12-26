@@ -126,3 +126,27 @@ td{color:#344d60}
 .notification-item:hover{background:#f3f8f7}
 @media(max-width:900px){.main{padding:22px}}
 @media(max-width:560px){.main{padding:15px}.panel,.stat{border-radius:11px}.stat{padding:13px}.stat strong{font-size:23px}}
+
+
+/* PAL VERIFY — richer premium colour combination for dashboard actions */
+:root{--pv-deep:#12334a;--pv-teal:#087f78;--pv-mint:#27a895;--pv-blue:#356f9f;--pv-gold:#c18a36;--pv-plum:#725b9b}
+.primary{background:linear-gradient(115deg,#087f78 0%,#159b8c 100%);color:#fff;border:1px solid #08766f;box-shadow:0 4px 10px #087f7828}
+.primary:hover{background:linear-gradient(115deg,#066b67,#108879);box-shadow:0 6px 14px #087f7838}
+.secondary{background:linear-gradient(135deg,#edf4f8,#e5eef3);color:#23475e;border:1px solid #d7e4eb}
+.secondary:hover{background:linear-gradient(135deg,#e2eef2,#dce9ee)}
+.stat:nth-child(4n+1) svg{background:linear-gradient(145deg,#147f78,#28ad9b);color:white}
+.stat:nth-child(4n+2) svg{background:linear-gradient(145deg,#356f9f,#5799c2);color:white}
+.stat:nth-child(4n+3) svg{background:linear-gradient(145deg,#b17b32,#d5a34f);color:white}
+.stat:nth-child(4n+4) svg{background:linear-gradient(145deg,#725b9b,#9a80bd);color:white}
+.stat:nth-child(4n+1){border-top:3px solid #159b8c}
+.stat:nth-child(4n+2){border-top:3px solid #4b8eb8}
+.stat:nth-child(4n+3){border-top:3px solid #c18a36}
+.stat:nth-child(4n+4){border-top:3px solid #8068a8}
+.panel-head .primary,.actions .primary,.modal-actions .primary{letter-spacing:.1px}
+.sidebar nav button.active{background:linear-gradient(100deg,#1b5966,#167f79);box-shadow:inset 3px 0 #9ce5d7,0 4px 12px #071d2c22}
+.role-chip{background:#e7f5f2;color:#126b62;border:1px solid #d3ebe5}
+.status{border:1px solid #f2dfbd}
+.status.completed{border-color:#ccebdc}
+.status.in-progress{border-color:#d4e3f4}
+.status.rejected{border-color:#f2d5d3}
+@media(max-width:560px){.stat:nth-child(n){border-radius:10px}.stat svg{box-shadow:0 2px 7px #17324d18}}
