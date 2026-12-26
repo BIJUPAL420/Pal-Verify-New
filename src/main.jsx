@@ -398,7 +398,7 @@ function App(){
    const pdf=new jsPDF({unit:'mm',format:'a4'});
    const pageW=210,pageH=297,left=12,right=12,contentW=pageW-left-right,gap=5,colW=(contentW-gap)/2;
    let y=12;
-   const navy=[20,43,74],gold=[218,180,100],ink=[38,48,62],muted=[105,116,130],pale=[244,247,250],line=[224,230,236];
+   const navy=[16,42,67],teal=[19,125,112],gold=[196,151,72],ink=[35,54,70],muted=[103,122,137],pale=[244,248,249],line=[220,231,234];
    const textValue=(value)=>{
     if(value===null||value===undefined||value==='')return '—';
     if(typeof value==='object')return Array.isArray(value)?value.join(', '):JSON.stringify(value);
@@ -473,7 +473,7 @@ function App(){
      ['CASE NUMBER',c.case_number||r.case_id],['CUSTOMER NAME',c.customer_name||customerName],
      ['PHONE NUMBER',c.phone],['VERIFICATION TYPE',c.type],
      ['ADDRESS / LOCATION',c.address],['CASE STATUS',c.status],
-     ['VERIFIER NAME',v.full_name||v.email||r.verifier_id],['SUBMITTED AT',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—']
+     ['VERIFIER NAME',v.full_name||v.email||r.verifier_id],['SUBMITTED AT',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['PRODUCT / COMPANY',c.product_name||c.company_name||'PAL VERIFY'],['PRODUCT CODE',c.product_code||'—']
     ]);
     section('02. Verification Findings');
     const findings=r.findings&&typeof r.findings==='object'?Object.entries(r.findings):[];
