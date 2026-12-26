@@ -8,8 +8,8 @@
   "theme_color": "#063b9c",
   "icons": [
     {
-      "src": "./pal-verify-eagle.jpg?v=3",
-      "sizes": "128x128",
+      "src": "./pal-verify-eagle.jpg?v=4",
+      "sizes": "256x256",
       "type": "image/jpeg",
       "purpose": "any"
     }
