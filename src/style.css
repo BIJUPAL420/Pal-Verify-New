@@ -173,3 +173,8 @@ header .mobile-menu{color:#176f70;border-radius:8px;padding:7px}
 /* PAL VERIFY logo on every dashboard page */
 .page-title{display:flex;align-items:center;gap:12px;min-width:0}.page-title-logo{width:42px;height:42px;object-fit:contain;border-radius:10px;flex:0 0 auto;filter:drop-shadow(0 2px 4px #102a4318)}
 @media(max-width:560px){.page-title{gap:9px}.page-title-logo{width:34px;height:34px}}
+
+/* Ensure the confirmed PAL VERIFY Eagle artwork is clearly visible in the login and sidebar brand. */
+.brand .logo-img{display:block!important;width:46px;height:46px;min-width:46px;object-fit:cover;object-position:center;border:1px solid #d8e7f3;border-radius:10px;background:#08265e;box-shadow:0 2px 8px #06182735}
+.auth-card .brand .logo-img{width:64px;height:64px;min-width:64px}
+.sidebar>.brand .logo-img{width:46px;height:46px;min-width:46px;border-color:#8ebee8}
